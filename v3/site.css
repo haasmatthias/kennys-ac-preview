@@ -1,4 +1,4 @@
-@font-face{font-family:Barlow;src:url(assets/barlow.ttf);font-display:swap}
+@font-face{font-family:Barlow;src:url(assets/barlow.woff2);font-display:swap}
 :root{--ink:#102357;--blue:#233581;--red:#c41e39;--ice:#f1f5fb;--line:#d8dfec;--side:max(6vw,(100vw - 1370px)/2)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:15px}
@@ -91,3 +91,12 @@ h1{font-size:clamp(49px,12vw,76px)}b{font-size:10px;letter-spacing:1.25px;margin
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:950px){body:not(.sub) #intro{padding-top:calc(min(67vw,475px) + 27px)}}
+
+.sub #intro h2{font-size:29px;text-transform:none;margin:22px 0 16px}
+.local{padding-block:clamp(38px,4vw,70px)}
+.local h2{font-size:clamp(32px,3vw,46px);margin-bottom:15px}
+.local p{margin-bottom:14px}.local a,#services p a,#faq p a{color:#223682;text-decoration:underline;text-underline-offset:3px;font-weight:bold}
+.local img{height:clamp(255px,23vw,380px);object-position:center 85%}
+img[width]{height:auto}
+#about img{height:auto;aspect-ratio:1.38}
+#work img{height:auto}
