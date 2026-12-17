@@ -51,8 +51,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')showNav(false)});
 if(get('reason')){
  const reason=get('reason'),town=get('town'),words=get('words'),copy=get('copy');
  function refresh(){
-  words.textContent='Hi Clyde, '+(town.value.trim()?'I’m in '+town.value.trim()+'. ':'')+reason.value+'. When could we arrange a visit?';
-  copy.textContent='Copy call notes';
+  words.textContent='Hi Clyde, '+(town.value.trim()?'I’m in '+town.value.trim()+'. ':'')+reason.value+(reason.selectedIndex===3?'. Could we schedule a free estimate?':'. When could we arrange a visit?');
+  copy.textContent='Copy message';get('draft').href='mailto:cmann119@yahoo.com?subject='+encodeURIComponent(reason.selectedIndex===3?'New unit estimate':'HVAC service request')+'&body='+encodeURIComponent(words.textContent);
  }
  document.querySelectorAll('[data-choice]').forEach(a=>a.onclick=()=>{reason.selectedIndex=Number(a.dataset.choice);refresh()});
  reason.onchange=town.oninput=refresh;refresh();
