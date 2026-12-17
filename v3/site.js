@@ -1,7 +1,7 @@
 const jobs=[["kitchen", "Ductless cooling", "A wall-mounted mini-split above the kitchen cabinets leaves the counter and floor clear."], ["outside", "Outdoor mini-split", "A slim cover follows the siding to protect the lines that connect the indoor and outdoor units."], ["ac", "Central air", "An outdoor condenser sits on a dedicated pad alongside the house."], ["ducts", "Custom ductwork", "Duct runs follow the layout of the rooms while the framing is still open."], ["indoor", "Indoor equipment", "A look at the indoor unit and its connections."], ["rheem", "Equipment delivery", "A Rheem outdoor unit on the truck before installation. AI-edited illustration based on a truck photo."]];
 
 const get=id=>document.getElementById(id),menu=get('menu'),nav=get('nav'),dialog=document.querySelector('dialog');
-function showNav(on){nav.classList.toggle('shown',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'Ã—':'â˜°'}
+function showNav(on){nav.classList.toggle('shown',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'\u00D7':'\u2630';menu.setAttribute('aria-label',on?'Close menu':'Open menu')}
 menu.onclick=()=>showNav(!nav.classList.contains('shown'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))showNav(false)});
 const panels=[...document.querySelectorAll('#services details')];
@@ -18,7 +18,7 @@ function displayPhoto(i){
  current=(i+jobs.length)%jobs.length;
  const [,title,text]=jobs[current];
  get('full').src=document.querySelectorAll('.photo img')[current].src;
- get('full').alt=title;get('caption').textContent=(current+1)+' / '+jobs.length+' Â· '+title;get('note').textContent=text;
+ get('full').alt=title;get('caption').textContent=(current+1)+' / '+jobs.length+' \u00B7 '+title;get('note').textContent=text;
 }
 document.querySelectorAll('.photo').forEach((btn,i)=>btn.onclick=()=>{displayPhoto(i);dialog.showModal()});
 get('close').onclick=()=>dialog.close();
