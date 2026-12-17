@@ -1,0 +1,47 @@
+const jobs=[["kitchen", "Ductless cooling", "A wall-mounted mini-split above the kitchen cabinets leaves the counter and floor clear."], ["outside", "Outdoor mini-split", "A slim cover follows the siding to protect the lines that connect the indoor and outdoor units."], ["ac", "Central air", "An outdoor condenser sits on a dedicated pad alongside the house."], ["ducts", "Custom ductwork", "Duct runs follow the layout of the rooms while the framing is still open."], ["indoor", "Indoor equipment", "A look at the indoor unit and its connections."], ["rheem", "Equipment delivery", "A Rheem outdoor unit on the truck before installation. AI-edited illustration based on a truck photo."]];
+
+const get=id=>document.getElementById(id),menu=get('menu'),nav=get('nav'),dialog=document.querySelector('dialog');
+function showNav(on){nav.classList.toggle('shown',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'×':'☰'}
+menu.onclick=()=>showNav(!nav.classList.contains('shown'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))showNav(false)});
+const panels=[...document.querySelectorAll('#services details')];
+function change(i){
+ const info=panels[i].dataset;
+ get('servicePic').src=info.photo;
+ get('servicePic').alt=info.caption;
+ get('serviceName').textContent=info.caption;
+}
+function pick(i){panels.forEach((p,j)=>p.open=i===j);change(i)}
+panels.forEach((p,i)=>p.ontoggle=()=>{if(p.open)change(i)});
+let current=0;
+function displayPhoto(i){
+ current=(i+jobs.length)%jobs.length;
+ const [,title,text]=jobs[current];
+ get('full').src=document.querySelectorAll('.photo img')[current].src;
+ get('full').alt=title;get('caption').textContent=(current+1)+' / '+jobs.length+' · '+title;get('note').textContent=text;
+}
+document.querySelectorAll('.photo').forEach((btn,i)=>btn.onclick=()=>{displayPhoto(i);dialog.showModal()});
+get('close').onclick=()=>dialog.close();
+get('previous').onclick=()=>displayPhoto(current-1);
+get('next').onclick=()=>displayPhoto(current+1);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')showNav(false);
+ if(dialog.open && e.key==='ArrowRight')displayPhoto(current+1);
+ if(dialog.open && e.key==='ArrowLeft')displayPhoto(current-1);
+});
+
+const sticky=get('callbar');
+function checkScroll(){
+ sticky.hidden=get('intro').getBoundingClientRect().bottom>0 || get('contact').getBoundingClientRect().top<innerHeight*.65;
+}
+window.addEventListener('scroll',checkScroll,{passive:true});
+window.addEventListener('resize',checkScroll);
+checkScroll();
+let start;
+dialog.addEventListener('touchstart',e=>start=e.touches[0],{passive:true});
+dialog.addEventListener('touchend',e=>{
+ if(!start)return;
+ const x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY;
+ if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)displayPhoto(current+(x<0?1:-1));
+ start=null;
+});
